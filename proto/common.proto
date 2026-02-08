@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package gophkeeper.v1;
+
+option go_package = "internal/proto/gen/go;gophkeeper";
+
+import "google/protobuf/timestamp.proto";
+
+enum DataType {
+  DATA_TYPE_UNSPECIFIED = 0;
+  DATA_TYPE_LOGIN_PASS = 1;
+  DATA_TYPE_TEXT = 2;
+  DATA_TYPE_BINARY = 3;
+  DATA_TYPE_CARD = 4;
+}
+
+message EntryVersion {
+  string id = 1;
+  int32 version = 2;
+}
+
+message EncryptedSecret {
+  string id = 1;
+  DataType type = 2;
+  bytes encrypted_meta = 3;
+  bytes encrypted_data = 4;
+  int32 version = 5;
+  bool is_deleted = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}

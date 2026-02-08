@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package gophkeeper.v1;
+
+option go_package = "internal/proto/gen/go;gophkeeper";
+
+import "google/protobuf/timestamp.proto";
+
+service AuthService {
+  rpc Register(RegisterRequest) returns (RegisterResponse);
+  rpc Login(LoginRequest) returns (LoginResponse);
+}
+
+message RegisterRequest {
+  string login = 1;
+  bytes password_hash = 2;
+}
+
+message RegisterResponse {
+  string user_id = 1;
+}
+
+message LoginRequest {
+  string login = 1;
+  bytes password_hash = 2;
+}
+
+message LoginResponse {
+  string token = 1;
+  string user_id = 2;
+  google.protobuf.Timestamp expires_at = 3;
+}

@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package gophkeeper.v1;
+
+option go_package = "internal/proto/gen/go;gophkeeper";
+
+import "google/protobuf/timestamp.proto";
+import "common.proto";
+
+service SyncService {
+  rpc Sync(SyncRequest) returns (SyncResponse);
+  rpc Upload(UploadRequest) returns (UploadResponse);
+  rpc Download(DownloadRequest) returns (DownloadResponse);
+}
+
+message SyncRequest {
+  repeated EntryVersion local_versions = 1;
+  google.protobuf.Timestamp last_sync = 2;
+}
+
+message SyncResponse {
+  repeated EncryptedSecret updates = 1;
+  repeated string deleted_ids = 2;
+  google.protobuf.Timestamp server_time = 3;
+}
+
+message UploadRequest {
+  repeated EncryptedSecret entries = 1;
+}
+
+message UploadResponse {
+  message EntryResult {
+    string id = 1;
+    int32 new_version = 2;
+    bool success = 3;
+    string error = 4;
+  }
+  repeated EntryResult results = 1;
+}
+
+message DownloadRequest {
+  repeated string ids = 1;
+  DataType type_filter = 2;
+}
+
+message DownloadResponse {
+  repeated EncryptedSecret entries = 1;
+}
